@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <img src = "shoo1.PNG" height="200px" width="200px"  id = "zurag">
+    
+    <button onclick="hayh()"> Шоо Хаях</button>
+    <p> Нийлбэр: <span id = "niilber">0</span></p>
+</body>
+<script>
+    let shoo = document.getElementById("zurag");
+    let count = 0;
+    
+    function hayh() {
+        let too = Math.floor(Math.random()*6) +1;
+        shoo.src = "shoo" + too + ".PNG";
+        count = count + too;
+        document.getElementById("niilber").innerHTML = count;
+        document.getElementById("too").innerHTML = too;
+        
+    }
+</script>
+</html>
