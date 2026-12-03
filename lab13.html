@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<title>Билет 1-6</title>
+</head>
+<body>
+<h2>Билет №1</h2>
+<hr>
+<h3>1. 10 санамсаргүй тоо (h1)</h3>
+<div id="s1_1"></div>
+<script>
+{
+let out = "";
+for (let i = 0; i < 10; i++) {
+  let n = Math.floor(Math.random() * 100) + 1;
+  out += "<h1>" + n + "</h1>";
+}
+document.getElementById("s1_1").innerHTML = out;
+}
+</script>
+<hr>
+<h3>2. reduce, pop, push</h3>
+<div id="s2_1"></div>
+<script>
+{
+let arr = [1, 2, 3];
+arr.push(4);                 // төгсгөлд нэмнэ
+let afterPush = arr.join(",");
+let last = arr.pop();        // сүүлийн элементийг авч хасна
+let sum = arr.reduce(function (acc, x) { return acc + x; }, 0); // нэг утга болгоно
+document.getElementById("s2_1").innerHTML =
+  "<p>push(4) → [" + afterPush + "]</p>" +
+  "<p>pop() → " + last + ", үлдсэн: [" + arr.join(",") + "]</p>" +
+  "<p>reduce нийлбэр → " + sum + "</p>";
+}
+</script>
+<hr>
+<h3>3. input-ээс утга аваад Нийлбэр</h3>
+<input type="number" id="a_1"> + <input type="number" id="b_1">
+<button onclick="calc1()">Нийлбэр</button>
+<h2 id="res_1"></h2>
+<script>
+{
+function calc1() {
+  let a = Number(document.getElementById("a_1").value);
+  let b = Number(document.getElementById("b_1").value);
+  document.getElementById("res_1").innerText = a + b;
+}
+}
+</script>
+<hr>
+<h3>4. for in: a → f</h3>
+<h2 id="s4_1"></h2>
+<script>
+{
+let word = "javascript";
+let res = "";
+for (let i in word) {            // i нь индекс
+  if (word[i] === "a") res += "f";
+  else res += word[i];
+}
+document.getElementById("s4_1").innerText = res;   // jfvfscript
+}
+</script>
+<hr>
+<br><br>
+<h2>Билет №2</h2>
+<hr>
+<h3>1. 10 тооны max, min</h3>
+<p id="p1_2"></p>
+<h1 id="h1_2"></h1>
+<script>
+{
+let arr = [];
+for (let i = 0; i < 10; i++) arr.push(Math.floor(Math.random() * 100) + 1);
+document.getElementById("p1_2").innerText = arr.join(", ");
+document.getElementById("h1_2").innerText = "Max: " + Math.max(...arr) + ", Min: " + Math.min(...arr);
+}
+</script>
+<hr>
+<h3>2. reduce, pop, push</h3>
+<div id="s2_2"></div>
+<script>
+{
+let arr = [1, 2, 3];
+arr.push(4);                 // төгсгөлд нэмнэ
+let afterPush = arr.join(",");
+let last = arr.pop();        // сүүлийн элементийг авч хасна
+let sum = arr.reduce(function (acc, x) { return acc + x; }, 0); // нэг утга болгоно
+document.getElementById("s2_2").innerHTML =
+  "<p>push(4) → [" + afterPush + "]</p>" +
+  "<p>pop() → " + last + ", үлдсэн: [" + arr.join(",") + "]</p>" +
+  "<p>reduce нийлбэр → " + sum + "</p>";
+}
+</script>
+<hr>
+<h3>3. div өнгө солих</h3>
+<div id="box_2" style="width:100px;height:100px;background-color:red;"></div>
+<button onclick="change2()">Өнгө солих</button>
+<script>
+{
+function change2() {
+  document.getElementById("box_2").style.backgroundColor = "blue";
+}
+}
+</script>
+<hr>
+<h3>4. for of: a-г хасах</h3>
+<h2 id="s4_2"></h2>
+<script>
+{
+let word = "javascript";
+let res = "";
+for (let ch of word) {           // ch нь тэмдэгт
+  if (ch !== "a") res += ch;
+}
+document.getElementById("s4_2").innerText = res;   // jvscript
+}
+</script>
+<hr>
+<br><br>
+<h2>Билет №3</h2>
+<hr>
+<h3>1. 6 хүртэлх 2 санамсаргүй тоо</h3>
+<h2 id="n1_3"></h2>
+<h2 id="n2_3"></h2>
+<h1 id="r_3"></h1>
+<script>
+{
+let a = Math.floor(Math.random() * 6) + 1;
+let b = Math.floor(Math.random() * 6) + 1;
+document.getElementById("n1_3").innerText = a;
+document.getElementById("n2_3").innerText = b;
+let r = document.getElementById("r_3");
+r.innerText = Math.max(a, b);
+r.style.color = "green";
+}
+</script>
+<hr>
+<h3>2. splice, slice, indexOf</h3>
+<div id="s2_3"></div>
+<script>
+{
+let m = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+let s = m.slice(7, 11);          // эх массивыг өөрчлөхгүй: Aug,Sep,Oct,Nov
+let copy = m.slice();            // хуулбар
+let sp = copy.splice(7, 4);      // хуулбараас хасна: Aug,Sep,Oct,Nov
+let i = m.indexOf("Aug");        // 7
+document.getElementById("s2_3").innerHTML =
+  "<p>slice(7,11) → " + s + "</p>" +
+  "<p>splice(7,4) → " + sp + "; үлдсэн: " + copy + "</p>" +
+  "<p>indexOf('Aug') → " + i + "</p>";
+}
+</script>
+<hr>
+<h3>3. input-ээс утга аваад Нийлбэр</h3>
+<input type="number" id="a_3"> + <input type="number" id="b_3">
+<button onclick="calc3()">Нийлбэр</button>
+<h2 id="res_3"></h2>
+<script>
+{
+function calc3() {
+  let a = Number(document.getElementById("a_3").value);
+  let b = Number(document.getElementById("b_3").value);
+  document.getElementById("res_3").innerText = a + b;
+}
+}
+</script>
+<hr>
+<h3>4. while: stop гэж оруултал давтах</h3>
+<button onclick="loop3()">Эхлэх</button>
+<script>
+{
+function loop3() {
+  let s = "";
+  while (s !== "stop") {
+    s = prompt("stop гэж бичвэл зогсоно");
+    if (s === null) break;       // Cancel дарвал гарна
+  }
+  alert("Давталт дууслаа");
+}
+}
+</script>
+<hr>
+<br><br>
+<h2>Билет №4</h2>
+<hr>
+<h3>1. 20 хүртэлх 2 санамсаргүй тоо</h3>
+<h2 id="n1_4"></h2>
+<h2 id="n2_4"></h2>
+<h1 id="r_4"></h1>
+<script>
+{
+let a = Math.floor(Math.random() * 20) + 1;
+let b = Math.floor(Math.random() * 20) + 1;
+document.getElementById("n1_4").innerText = a;
+document.getElementById("n2_4").innerText = b;
+let r = document.getElementById("r_4");
+r.innerText = Math.min(a, b);
+r.style.color = "red";
+}
+</script>
+<hr>
+<h3>2. shift, unshift, lastIndexOf</h3>
+<div id="s2_4"></div>
+<script>
+{
+let a = [1, 2, 3, 2];
+let first = a.shift();           // эхнийг авч хасна → 1
+let afterShift = a.join(",");
+a.unshift(0);                    // эхэнд нэмнэ
+let afterUnshift = a.join(",");
+let li = a.lastIndexOf(2);       // төгсгөлөөс хайна
+let last = a.pop();              // сүүлийг авч хасна
+document.getElementById("s2_4").innerHTML =
+  "<p>shift() → " + first + ", [" + afterShift + "]</p>" +
+  "<p>unshift(0) → [" + afterUnshift + "]</p>" +
+  "<p>lastIndexOf(2) → " + li + "</p>" +
+  "<p>pop() → " + last + ", [" + a.join(",") + "]</p>";
+}
+</script>
+<hr>
+<h3>3. input-ээс утга аваад Нийлбэр</h3>
+<input type="number" id="a_4"> + <input type="number" id="b_4">
+<button onclick="calc4()">Нийлбэр</button>
+<h2 id="res_4"></h2>
+<script>
+{
+function calc4() {
+  let a = Number(document.getElementById("a_4").value);
+  let b = Number(document.getElementById("b_4").value);
+  document.getElementById("res_4").innerText = a + b;
+}
+}
+</script>
+<hr>
+<h3>4. while: stop гэж оруултал давтах</h3>
+<button onclick="loop4()">Эхлэх</button>
+<script>
+{
+function loop4() {
+  let s = "";
+  while (s !== "stop") {
+    s = prompt("stop гэж бичвэл зогсоно");
+    if (s === null) break;       // Cancel дарвал гарна
+  }
+  alert("Давталт дууслаа");
+}
+}
+</script>
+<hr>
+<br><br>
+<h2>Билет №5</h2>
+<hr>
+<h3>1. 10 тоо, min/max байрыг солих</h3>
+<h2 id="h2_5"></h2>
+<h1 id="h1_5" style="color:red;"></h1>
+<script>
+{
+let arr = [];
+for (let i = 0; i < 10; i++) arr.push(Math.floor(Math.random() * 100) + 1);
+document.getElementById("h2_5").innerText = arr.join(", ");
+let iMin = arr.indexOf(Math.min(...arr));
+let iMax = arr.indexOf(Math.max(...arr));
+let tmp = arr[iMin];             // солих
+arr[iMin] = arr[iMax];
+arr[iMax] = tmp;
+document.getElementById("h1_5").innerText = arr.join(", ");
+}
+</script>
+<hr>
+<h3>2. shift, unshift, pop</h3>
+<div id="s2_5"></div>
+<script>
+{
+let a = [1, 2, 3, 2];
+let first = a.shift();           // эхнийг авч хасна → 1
+let afterShift = a.join(",");
+a.unshift(0);                    // эхэнд нэмнэ
+let afterUnshift = a.join(",");
+let li = a.lastIndexOf(2);       // төгсгөлөөс хайна
+let last = a.pop();              // сүүлийг авч хасна
+document.getElementById("s2_5").innerHTML =
+  "<p>shift() → " + first + ", [" + afterShift + "]</p>" +
+  "<p>unshift(0) → [" + afterUnshift + "]</p>" +
+  "<p>lastIndexOf(2) → " + li + "</p>" +
+  "<p>pop() → " + last + ", [" + a.join(",") + "]</p>";
+}
+</script>
+<hr>
+<h3>3. input-ээс утга аваад Нийлбэр</h3>
+<input type="number" id="a_5"> + <input type="number" id="b_5">
+<button onclick="calc5()">Нийлбэр</button>
+<h2 id="res_5"></h2>
+<script>
+{
+function calc5() {
+  let a = Number(document.getElementById("a_5").value);
+  let b = Number(document.getElementById("b_5").value);
+  document.getElementById("res_5").innerText = a + b;
+}
+}
+</script>
+<hr>
+<h3>4. 1, 22, 333 … 999999999</h3>
+
+<script>
+{
+for (let i = 1; i <= 9; i++) {
+  let line = "";
+  for (let j = 0; j < i; j++) line += i;
+  document.write(line + "<br>");
+}
+}
+</script>
+<hr>
+<br><br>
+<h2>Билет №6</h2>
+<hr>
+<h3>1. 10 тоо, min/max байрыг солих</h3>
+<h2 id="h2_6"></h2>
+<h1 id="h1_6" style="color:red;"></h1>
+<script>
+{
+let arr = [];
+for (let i = 0; i < 10; i++) arr.push(Math.floor(Math.random() * 100) + 1);
+document.getElementById("h2_6").innerText = arr.join(", ");
+let iMin = arr.indexOf(Math.min(...arr));
+let iMax = arr.indexOf(Math.max(...arr));
+let tmp = arr[iMin];             // солих
+arr[iMin] = arr[iMax];
+arr[iMax] = tmp;
+document.getElementById("h1_6").innerText = arr.join(", ");
+}
+</script>
+<hr>
+<h3>2. slice, push, pop</h3>
+<div id="s2_6"></div>
+<script>
+{
+let a = [1, 2, 3, 4, 5];
+let part = a.slice(1, 4);        // [2,3,4], эх массив өөрчлөгдөхгүй
+a.push(6);                       // төгсгөлд нэмнэ
+let last = a.pop();              // сүүлийг авна → 6
+document.getElementById("s2_6").innerHTML =
+  "<p>slice(1,4) → [" + part + "]</p>" +
+  "<p>push(6), pop() → " + last + "</p>" +
+  "<p>массив: [" + a + "]</p>";
+}
+</script>
+<hr>
+<h3>3. input-ээс утга аваад Үржвэр</h3>
+<input type="number" id="a_6"> × <input type="number" id="b_6">
+<button onclick="calc6()">Үржвэр</button>
+<h2 id="res_6"></h2>
+<script>
+{
+function calc6() {
+  let a = Number(document.getElementById("a_6").value);
+  let b = Number(document.getElementById("b_6").value);
+  document.getElementById("res_6").innerText = a * b;
+}
+}
+</script>
+<hr>
+<h3>4. 123456789 … 1</h3>
+
+<script>
+{
+for (let i = 9; i >= 1; i--) {
+  let line = "";
+  for (let j = 1; j <= i; j++) line += j;
+  document.write(line + "<br>");
+}
+}
+</script>
+<hr>
+<br><br>
+</body>
+</html>
