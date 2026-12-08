@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Шооны тоглоом</title>
+</head>
+<body>
+    <img src="shoo1.PNG" height="200" width="200" id="zurag1">
+    <img src="shoo2.PNG" height="200" width="200" id="zurag2">
+
+    <br>
+    <button id="hayhTovch" onclick="hayh()">Шоо хаях</button>
+    <button onclick="dahin()">Дахин эхлэх</button>
+
+    <p>Хаясан: <span id="udaa">0</span>/3</p>
+    <p>1-р тоглогч: <span id="niilber1">0</span></p>
+    <p>2-р тоглогч: <span id="niilber2">0</span></p>
+
+    <h2 id="yalagch"></h2>
+
+<script>
+    let niilber1 = 0;
+    let niilber2 = 0;
+    let udaa = 0;
+
+    function hayh() {
+        let too1 = Math.floor(Math.random() * 6) + 1;
+        let too2 = Math.floor(Math.random() * 6) + 1;
+
+        document.getElementById("zurag1").src = "shoo" + too1 + ".PNG";
+        document.getElementById("zurag2").src = "shoo" + too2 + ".PNG";
+
+        niilber1 += too1;
+        niilber2 += too2;
+        udaa++;
+
+        document.getElementById("niilber1").innerHTML = niilber1;
+        document.getElementById("niilber2").innerHTML = niilber2;
+        document.getElementById("udaa").innerHTML = udaa;
+
+        
+        if (udaa == 3) {
+            let text;
+            if (niilber1 > niilber2) {
+                text = "1-р тоглогч яллаа!";
+            } else if (niilber2 > niilber1) {
+                text = "2-р тоглогч яллаа!";
+            } else {
+                text = "Тэнцлээ!";
+            }
+            document.getElementById("yalagch").innerHTML = text;
+            document.getElementById("hayhTovch").disabled = true;
+        }
+    }
+
+    function dahin() {
+        niilber1 = 0;
+        niilber2 = 0;
+        udaa = 0;
+
+        document.getElementById("niilber1").innerHTML = 0;
+        document.getElementById("niilber2").innerHTML = 0;
+        document.getElementById("udaa").innerHTML = 0;
+        document.getElementById("yalagch").innerHTML = "";
+        document.getElementById("hayhTovch").disabled = false;
+    }
+</script>
+</body>
+</html>
